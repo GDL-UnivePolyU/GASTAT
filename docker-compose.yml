@@ -1,0 +1,15 @@
+services:
+  base_torch:
+    image: ripper346/gastat:latest
+    container_name: gastat
+    tty: true
+    volumes:
+      - ./:/project
+    working_dir: /project
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: [ "0" ]
+              capabilities: [ gpu ]
